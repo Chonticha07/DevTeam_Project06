@@ -49,7 +49,8 @@ include("nabar.php");
                     <td><?php echo $row['std_level']; ?></td>
                     <td><?php echo $row['std_major']; ?></td>
                     <td><?php echo $row['std_date']; ?></td>
-                    <td style="text-align: center;">
+                    <td style="text-align: center; white-space: nowrap;">
+                        <a href="edit.php?id=<?php echo $row['id']; ?>" class="btn-edit">แก้ไข</a>
                         <a href="delete.php?id=<?php echo $row['id']; ?>"
                            class="btn-danger"
                            onclick="return confirm('คุณต้องการลบข้อมูลของ <?php echo $row['std_fullname']; ?> ใช่หรือไม่?');">
