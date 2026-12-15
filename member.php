@@ -1,7 +1,4 @@
-<?php
-$sql = "SELECT * FROM student";
-$result = $conn->query($sql);
-?>
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -34,18 +31,8 @@ include("navbar.php");
                     </tr>
                 </thead>
                 <tbody>
-                    <?php
-                    while ($row = mysqli_fetch_assoc($result)) {
-                    ?>
-                    <tr>
-                        <td><?php echo $row['citizen_id']; ?></td>
-                        <td><?php echo $row['std_title']; ?></td>
-                        <td><?php echo $row['std_fullname']; ?></td>
-                        <td><?php echo $row['std_level']; ?></td>
-                        <td><?php echo $row['std_major']; ?></td>
-                        <td><?php echo $row['std_date']; ?></td>
-                    </tr>
-                    <?php } ?>
+                
+                    <?php  ?>
                 </tbody>
             </table>
         </div>
