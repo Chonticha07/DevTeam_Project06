@@ -4,7 +4,7 @@
 +
     </head>
 <body>
-    <div class="navbar.php">
+    <div class="nabar.php">
 <form action="save.php" method="post" class="main-form">
 <h1>ฟอร์มสมัครเข้าเรียน</h1> 
 <fieldset>

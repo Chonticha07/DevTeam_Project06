@@ -11,7 +11,7 @@ $result = $conn->query($sql);
 </head>
 <body>
 <?php
-include("navbar.php");
+include("nabar.php");
 ?>
 <div class="container">
     <center>
