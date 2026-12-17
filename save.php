@@ -1,23 +1,27 @@
 <?php
-// 1. เรียกไฟล์เชื่อมต่อฐานข้อมูล
-require_once 'connect.php';
-if ($_SERVER["REQUEST_METHOD"]=="POST")
-$citizen_id=$_POST['citizen_id'];
-$std_title=$_POST['std_title'];
-$std_fullname=$_POST['std_fullname'];
-$std_level=$_POST['std_level'];
-$std_major=$_POST['std_major'];
-$std_date=$_POST['std_date'];
-// 2. เรียกดูข้อมูลจากตารางที่ต้องการ 
-$sql = "INSERT INTO  students(citizen_id, std_title, std_fullname, std_level, std_major, std_date) 
-        VALUES ('".$_POST['citizen_id']."', 
-        '".$_POST['std_title']."', 
-        '".$_POST['std_fullname']."', 
-        '".$_POST['std_level']."',
-        '".$_POST['std_major']."',
-        '".$_POST['std_date']."')";
-$result = $conn->query($sql);
-// 2. เรียกดูข้อมูลจากตารางที่ต้องการ 
-$conn->close();
-header('location:member.php')
+require_once('connect.php');
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    // รับค่าให้ตรงกับ name="..." ใน form.php
+    $citizen_id   = mysqli_real_escape_string($conn, $_POST['idcard'] ?? '');
+    $std_title    = mysqli_real_escape_string($conn, $_POST['prefix'] ?? '');
+    $std_fullname = mysqli_real_escape_string($conn, $_POST['fullname'] ?? '');
+    $std_level    = mysqli_real_escape_string($conn, $_POST['education'] ?? '');
+    $std_major    = mysqli_real_escape_string($conn, $_POST['major'] ?? '');
+    $std_date     = mysqli_real_escape_string($conn, $_POST['apply_date'] ?? '');
+
+    // บันทึกลงคอลัมน์ให้ตรงกับตาราง student
+    $sql = "INSERT INTO student (citizen_id, std_title, std_fullname, std_level, std_major, std_date)
+            VALUES ('$citizen_id', '$std_title', '$std_fullname', '$std_level', '$std_major', '$std_date')";
+
+    if (mysqli_query($conn, $sql)) {
+        header("Location: member.php");
+        exit();
+    } else {
+        echo "เกิดข้อผิดพลาดในการบันทึกข้อมูล: " . mysqli_error($conn);
+    }
+} else {
+    header("Location: form.php");
+    exit();
+}
 ?>
